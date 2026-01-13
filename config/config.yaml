@@ -1,0 +1,32 @@
+model:
+  name: "distilbert-base-uncased"
+  num_labels: 2
+  max_length: 512
+
+training:
+  num_epochs: 3
+  learning_rate: 2e-5
+  batch_size: 8
+  weight_decay: 0.01
+  warmup_steps: 500
+
+data:
+  train_split: 0.8
+  eval_split: 0.1
+  test_split: 0.1
+  synthetic_samples: 1000
+
+paths:
+  models_dir: "./models"
+  data_dir: "./data"
+  logs_dir: "./logs"
+  output_dir: "./output"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+web_app:
+  host: "localhost"
+  port: 8501
+  debug: false
